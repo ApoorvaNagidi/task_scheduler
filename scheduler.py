@@ -1,5 +1,7 @@
 """Task scheduler: orders tasks by dependencies, then priority."""
-import heapq
+import heapq 
+import json
+import sys
 
 
 def schedule(tasks):
@@ -32,6 +34,12 @@ def schedule(tasks):
         raise ValueError("Circular dependency")
     return order
 
+def load_tasks(path):
+    """Read a JSON file into the format schedule() expects."""
+    with open(path) as file:
+        data = json.load(file)
+    return {name: (info["priority"], info["depends_on"])
+            for name, info in data.items()}
 
 if __name__ == "__main__":
     demo = {
@@ -41,4 +49,7 @@ if __name__ == "__main__":
         "docs": (3, ["design"]),
         "deploy": (1, ["api"]),
     }
+    
     print(" -> ".join(schedule(demo)))
+    tasks = load_tasks(sys.argv[1]) if len(sys.argv) > 1 else demo
+    print(" -> ".join(schedule(tasks)))

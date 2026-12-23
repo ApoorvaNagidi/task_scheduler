@@ -1,0 +1,5 @@
+{
+  "design": {"priority": 1, "depends_on": []},
+  "build": {"priority": 2, "depends_on": ["design"]},
+  "test": {"priority": 1, "depends_on": ["build"]}
+}

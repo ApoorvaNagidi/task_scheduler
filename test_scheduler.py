@@ -1,5 +1,5 @@
 import unittest
-from scheduler import schedule
+from scheduler import schedule, load_tasks
 
 
 class ScheduleTests(unittest.TestCase):
@@ -16,6 +16,11 @@ class ScheduleTests(unittest.TestCase):
     def test_unknown_dependency(self):
         with self.assertRaises(ValueError):
             schedule({"a": (1, ["x"])})
+
+
+    def test_load_tasks(self):
+        tasks = load_tasks("tasks.json")
+        self.assertEqual(schedule(tasks), ["design", "build", "test"])
 
 
 if __name__ == "__main__":
