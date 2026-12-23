@@ -49,7 +49,5 @@ if __name__ == "__main__":
         "docs": (3, ["design"]),
         "deploy": (1, ["api"]),
     }
-    
-    print(" -> ".join(schedule(demo)))
     tasks = load_tasks(sys.argv[1]) if len(sys.argv) > 1 else demo
     print(" -> ".join(schedule(tasks)))
